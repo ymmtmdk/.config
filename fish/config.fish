@@ -4,11 +4,10 @@ set -gx HOMEBREW_REPOSITORY "/usr/local/Homebrew";
 
 set --local os (command uname -s | string lower)
 
-set -gx JAVA_HOME "/Applications/Android Studio.app/Contents/jbr/Contents/Home"
-set -gx ANDROID_HOME $HOME/Library/Android/sdk
-set -gx PATH "/usr/local/bin" "/usr/local/sbin" "$HOME/bin" "$HOME/.config/bin" "$HOME/.config/bin/$os" "$HOME/.local/bin" /usr/local/share/android-commandlinetools/cmdline-tools/latest/bin $ANDROID_HOME/platform-tools $ANDROID_HOME/emulator $JAVA_HOME/bin $PATH
-
-
+# set -gx JAVA_HOME "/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+# set -gx ANDROID_HOME $HOME/Library/Android/sdk
+# set -gx PATH "/usr/local/bin" "/usr/local/sbin" "$HOME/bin" "$HOME/.config/bin" "$HOME/.config/bin/$os" "$HOME/.local/bin" /usr/local/share/android-commandlinetools/cmdline-tools/latest/bin $ANDROID_HOME/platform-tools $ANDROID_HOME/emulator $JAVA_HOME/bin $PATH
+set -gx PATH "/usr/local/bin" "/usr/local/sbin" "$HOME/bin" "$HOME/.config/bin" "$HOME/.config/bin/$os" "$HOME/.local/bin" $PATH
 
 ! set -q MANPATH; and set MANPATH '';
 set -gx MANPATH "/usr/local/share/man" $MANPATH;
@@ -35,3 +34,24 @@ if status is-interactive
 end
 
 
+
+
+# Prioritize local .venv/bin in PATH (Mise workaround)
+function __auto_venv_prioritize --on-variable PWD --on-variable PATH --description 'Prioritize local .venv/bin in PATH'
+    if test -d ./.venv/bin
+        set -l venv_path (realpath ./.venv/bin)
+        if test "$PATH[1]" != "$venv_path"
+            # すでにPATHに含まれている場合は重複を避けるために削除してから先頭に追加
+            set -l new_path
+            for p in $PATH
+                if test (realpath "$p" 2>/dev/null; or echo "$p") != "$venv_path"
+                    set -a new_path "$p"
+                end
+            end
+            set -gx PATH "$venv_path" $new_path
+        end
+    end
+end
+
+# Run once on startup
+__auto_venv_prioritize
