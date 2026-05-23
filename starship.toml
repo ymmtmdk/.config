@@ -1,31 +1,31 @@
 format = """
 [▒](#7e602c)\
-[  ](bg:#7e602c fg:#221a0f)\
-[](bg:#423523 fg:#7e602c)\
+[  ](bg:#7e602c fg:#fbebd4)\
+[](bg:#e4c6a5 fg:#7e602c)\
 $directory\
-[](fg:#423523 bg:#362712)\
+[](fg:#e4c6a5 bg:#f2e0c9)\
 $git_branch\
 $git_status\
-[ ](fg:#362712)\
+[ ](fg:#f2e0c9)\
 \n$character"""
 
 [directory]
-style = "fg:#d3af86 bg:#423523"
+style = "fg:#84613d bg:#e4c6a5"
 format = "[ $path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
 
 [git_branch]
 symbol = ""
-style = "bg:#362712"
-format = '[[ $symbol $branch ](fg:#8ab1b0 bg:#362712)]($style)'
+style = "bg:#f2e0c9"
+format = '[[ $symbol $branch ](fg:#8ab1b0 bg:#f2e0c9)]($style)'
 
 [git_status]
-style = "bg:#362712"
-format = '[[($all_status$ahead_behind )](fg:#8ab1b0 bg:#362712)]($style)'
-ahead = '[⇡$count](fg:#221a0f bg:#889b4a)[](fg:#889b4a)'
-modified = '[!$count](fg:#221a0f bg:#dc3958)[](fg:#dc3958)'
-staged = '[+$count](fg:#221a0f bg:#8ab1b0)[](fg:#8ab1b0)'
+style = "bg:#f2e0c9"
+format = '[[($all_status$ahead_behind )](fg:#8ab1b0 bg:#f2e0c9)]($style)'
+ahead = '[⇡$count](fg:#84613d bg:#889b4a)[](fg:#889b4a)'
+modified = '[!$count](fg:#84613d bg:#dc3958)[](fg:#dc3958)'
+staged = '[+$count](fg:#84613d bg:#8ab1b0)[](fg:#8ab1b0)'
 
 [character]
 success_symbol = "[❯](bold #889b4a)"

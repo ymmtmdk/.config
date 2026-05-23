@@ -1,0 +1,155 @@
+{
+  "Profiles" : [
+    {
+      "Cursor Color" : {
+        "Red Component" : 0.5176,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.2392,
+        "Green Component" : 0.3804
+      },
+      "Selected Text Color" : {
+        "Red Component" : 0.5176,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.2392,
+        "Green Component" : 0.3804
+      },
+      "Command" : "\/Users\/ymmtmdk\/.config\/bin\/shell",
+      "Bold Color" : {
+        "Red Component" : 0.9412,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.1922,
+        "Green Component" : 0.3922
+      },
+      "Name" : "Kimbie Light",
+      "Columns" : 140,
+      "Ansi 5 Color" : {
+        "Red Component" : 0.5961,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.4157,
+        "Green Component" : 0.4039
+      },
+      "Rows" : 40,
+      "Foreground Color" : {
+        "Red Component" : 0.5176,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.2392,
+        "Green Component" : 0.3804
+      },
+      "Ansi 4 Color" : {
+        "Red Component" : 0.5411,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.6902,
+        "Green Component" : 0.6941
+      },
+      "Dynamic Profile Parent Name" : "Default",
+      "Ansi 10 Color" : {
+        "Red Component" : 0.5333,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.2902,
+        "Green Component" : 0.6078
+      },
+      "Ansi 3 Color" : {
+        "Red Component" : 0.9686,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.1961,
+        "Green Component" : 0.6039
+      },
+      "Ansi 12 Color" : {
+        "Red Component" : 0.5411,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.6902,
+        "Green Component" : 0.6941
+      },
+      "Ansi 14 Color" : {
+        "Red Component" : 0.5411,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.6902,
+        "Green Component" : 0.6941
+      },
+      "Use Separate Colors for Light and Dark Mode" : false,
+      "Ansi 2 Color" : {
+        "Red Component" : 0.5333,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.2902,
+        "Green Component" : 0.6078
+      },
+      "Ansi 9 Color" : {
+        "Red Component" : 0.8627,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.3451,
+        "Green Component" : 0.2235
+      },
+      "Guid" : "A1B2C3D4-E5F6-7A8B-9C0D-E1F2A3B4C5D6",
+      "Custom Command" : "Custom Shell",
+      "Selection Color" : {
+        "Red Component" : 0.8941,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.6471,
+        "Green Component" : 0.7765
+      },
+      "Ansi 1 Color" : {
+        "Red Component" : 0.8627,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.3451,
+        "Green Component" : 0.2235
+      },
+      "Ansi 8 Color" : {
+        "Red Component" : 0.6471,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.2980,
+        "Green Component" : 0.4800
+      },
+      "Rewritable" : true,
+      "Background Color" : {
+        "Red Component" : 0.9843,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.8314,
+        "Green Component" : 0.9216
+      },
+      "Ansi 0 Color" : {
+        "Red Component" : 0.9216,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.7255,
+        "Green Component" : 0.8314
+      },
+      "Ansi 7 Color" : {
+        "Red Component" : 0.5176,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.2392,
+        "Green Component" : 0.3804
+      },
+      "Cursor Text Color" : {
+        "Red Component" : 0.9843,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.8314,
+        "Green Component" : 0.9216
+      },
+      "Ansi 11 Color" : {
+        "Red Component" : 0.9686,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.1961,
+        "Green Component" : 0.6039
+      },
+      "Scrollback Lines" : 10000,
+      "Normal Font" : "RobotoMonoNFM-Rg 12",
+      "Ansi 13 Color" : {
+        "Red Component" : 0.5961,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.4157,
+        "Green Component" : 0.4039
+      },
+      "Ansi 15 Color" : {
+        "Red Component" : 0.5176,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.2392,
+        "Green Component" : 0.3804
+      },
+      "Ansi 6 Color" : {
+        "Red Component" : 0.5411,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.6902,
+        "Green Component" : 0.6941
+      }
+    }
+  ]
+}

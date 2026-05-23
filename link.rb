@@ -13,8 +13,8 @@ def link(src, dst = '', type = :sym)
   src_path = SRC_HOME + src_path if src_path.relative?
   dst_path = DST_HOME + dst_path if dst_path.relative?
 
-  # 宛先がディレクトリ、またはパスがスラッシュで終わる場合はファイル名を補完
-  if dst_path.directory? || dst.end_with?('/')
+  # 宛先が（シンボリックリンクではない）ディレクトリ、またはパスがスラッシュで終わる場合はファイル名を補完
+  if (dst_path.directory? && !dst_path.symlink?) || dst.end_with?('/')
     dst_path = dst_path + src_path.basename
   end
 
@@ -53,5 +53,9 @@ if __FILE__ == $0
     link 'theme-kimbie-light', '~/.vscode/extensions/custom.theme-kimbie-light-1.0.0'
     link 'theme-kimbie-light', '~/.antigravity-ide/extensions/custom.theme-kimbie-light-1.0.0'
     link 'theme-kimbie-light', '~/.antigravity/extensions/custom.theme-kimbie-light-1.0.0'
+
+    # iTerm2 Dynamic Profiles
+    link 'iterm2/DynamicProfiles/KimbieDark.json', '~/Library/Application Support/iTerm2/DynamicProfiles/'
+    link 'iterm2/DynamicProfiles/KimbieLight.json', '~/Library/Application Support/iTerm2/DynamicProfiles/'
   end
 end

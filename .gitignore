@@ -11,6 +11,7 @@
 !code/**
 !bin/**
 !theme-kimbie-light/**
+!iterm2/**
 
 # Secret Separation (Ignore local-only configs)
 *.local
