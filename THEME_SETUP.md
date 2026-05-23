@@ -1,20 +1,20 @@
-# Kimbie Theme Setup
+# Kimbie Theme Setup (Hybrid Configuration)
 
-This document defines the configuration for a consistent **Kimbie Light** (and Kimbie Dark) environment across terminal tools and editors.
+This document defines the configuration for a consistent hybrid environment where the **IDE** uses **Kimbie Light** and the **Terminal** tools use **Kimbie Dark**.
 
 ## Source of Truth
 The primary sources of truth for color values are the theme files:
-- **Kimbie Light (Custom)**: `~/.config/theme-kimbie-light/themes/kimbie-light-color-theme.json`
-- **Kimbie Dark (Built-in)**: `/Applications/Antigravity IDE.app/Contents/Resources/app/extensions/theme-kimbie-dark/themes/kimbie-dark-color-theme.json`
+- **IDE (Kimbie Light - Custom)**: `~/.config/theme-kimbie-light/themes/kimbie-light-color-theme.json`
+- **Terminal (Kimbie Dark - Built-in)**: `/Applications/Antigravity IDE.app/Contents/Resources/app/extensions/theme-kimbie-dark/themes/kimbie-dark-color-theme.json`
 
 ## Color Palettes
 
-### 1. Kimbie Light (Primary - High Contrast Visibility)
+### 1. Kimbie Light (IDE / Editor Only)
 
 | Category | Element | Hex Code | Description |
 | :--- | :--- | :--- | :--- |
 | **Core** | Editor Background | `#fbebd4` | Pale Beige |
-| | Editor Foreground | `#4a3319` | Dark Cocoa Brown (Enhanced Contrast) |
+| | Editor Foreground | `#84613d` | Dark Brown |
 | **UI** | Sidebar Background | `#f2e0c9` | Medium Beige |
 | | Status Bar Background| `#e4c6a5` | Darker Beige |
 | | Highlight Foreground | `#f06431` | Accent Orange |
@@ -28,7 +28,7 @@ The primary sources of truth for color values are the theme files:
 | | Numbers / Constants | `#f79a32` | Yellow/Orange |
 | | Comments | `#a57a4c` | Light Brown |
 
-### 2. Kimbie Dark
+### 2. Kimbie Dark (Terminal / iTerm2 / Neovim)
 
 | Category | Element | Hex Code | Description |
 | :--- | :--- | :--- | :--- |
@@ -52,7 +52,7 @@ The primary sources of truth for color values are the theme files:
 
 ## Tool Configurations
 
-### 1. VS Code / Antigravity IDE (Managed via link.rb)
+### 1. VS Code / Antigravity IDE (Kimbie Light Theme)
 - **Theme Source**: `~/.config/theme-kimbie-light`
 - **Installation**: Run `ruby ~/.config/link.rb` to automatically link the settings and the Kimbie Light theme extension to your editors.
 - **Enabled Paths**:
@@ -60,31 +60,25 @@ The primary sources of truth for color values are the theme files:
   - `~/.antigravity-ide/extensions/custom.theme-kimbie-light-1.0.0`
   - `~/.antigravity/extensions/custom.theme-kimbie-light-1.0.0`
 
-### 2. iTerm2 (Managed in Git via Dynamic Profiles)
-- **Profile Files**: 
-    - `~/.config/iterm2/DynamicProfiles/KimbieLight.json` (Symlinked to `~/Library/Application Support/iTerm2/DynamicProfiles/`)
-    - `~/.config/iterm2/DynamicProfiles/KimbieDark.json` (Symlinked to `~/Library/Application Support/iTerm2/DynamicProfiles/`)
+### 2. iTerm2 (Kimbie Dark Theme)
+- **Profile File**: `~/.config/iterm2/DynamicProfiles/KimbieDark.json` (Symlinked to `~/Library/Application Support/iTerm2/DynamicProfiles/`)
 - **Global Settings**: `~/.config/iterm2/com.googlecode.iterm2.plist`
-- **Visibility Fixes (Light Mode)**:
-    - **ANSI 0 (Black)** is set to `#221a0f` (dark brown) to ensure high contrast for standard text.
-    - **ANSI 7 (White)** is set to `#ebd4b9` (light beige) for TUI inverted background blocks.
-    - **Foreground** is set to `#4a3319` (dark cocoa brown) to satisfy WCAG contrast ratio guidelines (>= 4.5:1).
-    - **Bold Color** is set to `#d22644` (strong red-orange) for clear emphasis.
+- **Visibility Fixes**:
+    - **ANSI 7 (White)** is set to `#CCCCCC` to ensure "Dim" text remains visible.
+    - **Bold Color** is set to `#e3b583` to differentiate emphasized text.
+    - **ANSI 0/8 (Black)** use the Line Highlight/Comment colors to avoid being invisible against the background.
 
-### 3. Neovim (Custom Lua)
-- **File**: `~/.config/nvim/lua/plugins/kimbie_light.lua`
-- **Implementation**: Background is set to `light` (`vim.o.background = "light"`). Custom highlights are manually applied using the Kimbie Light palette to ensure background transparency and color fidelity.
-- Note: The Dark version (`kimbie_dark.lua`) is disabled by renaming it with a `.disabled` extension.
+### 3. Neovim (Kimbie Dark Theme)
+- **File**: `~/.config/nvim/lua/plugins/kimbie_dark.lua`
+- **Implementation**: Background is set to `dark` (`vim.o.background = "dark"`). Custom highlights are manually applied using the Kimbie Dark palette to ensure background transparency and color fidelity.
 
-### 4. Fish Shell (Universal Variables)
-- **Mechanism**: Colors are stored as universal variables (`set -Ux`).
-- **Sync**: The `fish_color_*` variables in `~/.config/fish/fish_variables` are updated to match the Kimbie Light palette.
+### 4. Fish Shell (Kimbie Dark Theme)
+- **Mechanism**: Colors are stored as universal variables.
+- **Sync**: The `fish_color_*` variables in `~/.config/fish/fish_variables` are updated to match the Kimbie Dark palette.
 
-### 5. Starship (Prompt)
+### 5. Starship (Kimbie Dark Theme)
 - **File**: `~/.config/starship.toml`
-- **Design**:
-    - Segment backgrounds are mapped to Kimbie Light UI colors (Sidebar/Status Bar BG).
-    - Text color is set to `#84613d` (dark brown) for readability.
+- **Design**: Segment backgrounds are mapped to Kimbie Dark UI colors (Sidebar/Status Bar BG).
 
 ---
 
@@ -98,16 +92,8 @@ Run the setup script to symlink VS Code / Antigravity IDE configuration and cust
 ruby ~/.config/link.rb
 ```
 
-### 2. Load Global Preferences for iTerm2
+### 2. Set Default Profile in iTerm2
 1. Open iTerm2.
-2. Go to **Settings (Cmd + ,) > General**.
-3. In the **Preferences** section:
-    - Check **"Load preferences from a custom folder or URL"**.
-    - Click **Browse** and select `~/.config/iterm2/`.
-    - Check **"Save changes to folder when iTerm2 quits"**.
-4. Restart iTerm2.
-
-### 3. Set Default Profile in iTerm2
-1. Go to **Settings > Profiles**.
-2. Select **"Kimbie Light"** from the list.
-3. Click **Other Actions... > Set as Default**.
+2. Go to **Settings > Profiles**.
+3. Select **"Kimbie Dark"** from the list.
+4. Click **Other Actions... > Set as Default**.

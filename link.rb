@@ -56,6 +56,5 @@ if __FILE__ == $0
 
     # iTerm2 Dynamic Profiles
     link 'iterm2/DynamicProfiles/KimbieDark.json', '~/Library/Application Support/iTerm2/DynamicProfiles/'
-    link 'iterm2/DynamicProfiles/KimbieLight.json', '~/Library/Application Support/iTerm2/DynamicProfiles/'
   end
 end
