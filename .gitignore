@@ -10,6 +10,7 @@
 !nvim/**
 !code/**
 !bin/**
+!theme-kimbie-light/**
 
 # Secret Separation (Ignore local-only configs)
 *.local

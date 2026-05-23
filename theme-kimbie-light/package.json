@@ -1,0 +1,23 @@
+{
+  "name": "theme-kimbie-light",
+  "displayName": "Kimbie Light Theme",
+  "description": "Kimbie Light color theme",
+  "version": "1.0.0",
+  "publisher": "custom",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "id": "Kimbie Light",
+        "label": "Kimbie Light",
+        "uiTheme": "vs",
+        "path": "./themes/kimbie-light-color-theme.json"
+      }
+    ]
+  }
+}
