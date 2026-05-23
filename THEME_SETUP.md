@@ -9,12 +9,12 @@ The primary sources of truth for color values are the theme files:
 
 ## Color Palettes
 
-### 1. Kimbie Light (Primary)
+### 1. Kimbie Light (Primary - High Contrast Visibility)
 
 | Category | Element | Hex Code | Description |
 | :--- | :--- | :--- | :--- |
 | **Core** | Editor Background | `#fbebd4` | Pale Beige |
-| | Editor Foreground | `#84613d` | Dark Brown |
+| | Editor Foreground | `#4a3319` | Dark Cocoa Brown (Enhanced Contrast) |
 | **UI** | Sidebar Background | `#f2e0c9` | Medium Beige |
 | | Status Bar Background| `#e4c6a5` | Darker Beige |
 | | Highlight Foreground | `#f06431` | Accent Orange |
@@ -66,9 +66,10 @@ The primary sources of truth for color values are the theme files:
     - `~/.config/iterm2/DynamicProfiles/KimbieDark.json` (Symlinked to `~/Library/Application Support/iTerm2/DynamicProfiles/`)
 - **Global Settings**: `~/.config/iterm2/com.googlecode.iterm2.plist`
 - **Visibility Fixes (Light Mode)**:
-    - **ANSI 0 (Black)** is set to `#ebd4b9` to ensure contrast against the pale beige background.
-    - **ANSI 7 (White)** is set to `#84613d` (dark brown) to act as the primary text color.
-    - **Bold Color** is set to `#f06431` (orange) for clear emphasis.
+    - **ANSI 0 (Black)** is set to `#221a0f` (dark brown) to ensure high contrast for standard text.
+    - **ANSI 7 (White)** is set to `#ebd4b9` (light beige) for TUI inverted background blocks.
+    - **Foreground** is set to `#4a3319` (dark cocoa brown) to satisfy WCAG contrast ratio guidelines (>= 4.5:1).
+    - **Bold Color** is set to `#d22644` (strong red-orange) for clear emphasis.
 
 ### 3. Neovim (Custom Lua)
 - **File**: `~/.config/nvim/lua/plugins/kimbie_light.lua`
