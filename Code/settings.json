@@ -3,7 +3,7 @@
     "opacity": 0.90,
     "transparent": true
   },
-  "workbench.colorTheme": "Tokyo Night",
+  "workbench.colorTheme": "Kimbie Light",
   "extensions.experimental.affinity": {
     "asvetliakov.vscode-neovim": 1
   },
