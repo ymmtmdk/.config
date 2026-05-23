@@ -1,0 +1,60 @@
+#!/bin/bash
+
+# ANSI Color Check Tool
+# Prints colors 0-15 with their names, both normal and bold, and block formats
+# Also shows contrast checks against the current terminal background.
+
+echo -e "\n=== iTerm2 Color Palette Contrast Check ==="
+echo -e "Background: Should be Pale Beige (#fbebd4) in Light Mode / Dark Brown (#221a0f) in Dark Mode"
+echo -e "Normal Text: This is standard text color."
+echo -e "-----------------------------------------\n"
+
+# Standard color blocks
+echo "Color Blocks (Normal & Bold):"
+for i in {0..7}; do
+  normal=$(tput setaf $i)
+  bold=$(tput setaf $i; tput bold)
+  reset=$(tput sgr0)
+  printf "  %sColor %2d (Normal)%s   %sColor %2d (Bold)%s\n" "$normal" "$i" "$reset" "$bold" "$i" "$reset"
+done
+
+echo -e "\nBright Color Blocks (Normal & Bold):"
+for i in {8..15}; do
+  normal=$(tput setaf $i)
+  bold=$(tput setaf $i; tput bold)
+  reset=$(tput sgr0)
+  printf "  %sColor %2d (Normal)%s   %sColor %2d (Bold)%s\n" "$normal" "$i" "$reset" "$bold" "$i" "$reset"
+done
+
+# Block rendering for background contrast
+echo -e "\nColor Block Grid (Foreground vs Background):"
+for i in {0..7}; do
+  printf "$(tput setaf $i)████$(tput sgr0) "
+done
+echo ""
+for i in {8..15}; do
+  printf "$(tput setaf $i)████$(tput sgr0) "
+done
+echo -e "\n"
+
+# Background block rendering (testing inverse text visibility)
+echo "Inverted Block Test (TUI Background Simulation):"
+for i in {0..7}; do
+  printf "$(tput setab $i)$(tput setaf 15)  %d  $(tput sgr0) " "$i"
+done
+echo ""
+for i in {8..15}; do
+  printf "$(tput setab $i)$(tput setaf 0)  %d  $(tput sgr0) " "$i"
+done
+echo -e "\n"
+
+# Contrast Text Samples
+echo "Sample Output Check (CLI Utilities):"
+echo -e "  $(tput setaf 1)[ERROR] This is an error message (Color 1 - Red)$(tput sgr0)"
+echo -e "  $(tput setaf 2)[SUCCESS] This is a success message (Color 2 - Green)$(tput sgr0)"
+echo -e "  $(tput setaf 3)[WARNING] This is a warning message (Color 3 - Yellow)$(tput sgr0)"
+echo -e "  $(tput setaf 4)[INFO] This is an info message (Color 4 - Blue)$(tput sgr0)"
+echo -e "  $(tput setaf 5)[KEYWORD] keyword function storage (Color 5 - Magenta)$(tput sgr0)"
+echo -e "  $(tput setaf 8)# This is a comment line (Color 8 - Bright Black)$(tput sgr0)"
+echo -e "  $(tput setaf 7)Secondary text / Inverted text label (Color 7 - White)$(tput sgr0)"
+echo ""
