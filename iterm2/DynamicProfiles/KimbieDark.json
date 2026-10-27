@@ -42,6 +42,9 @@
         "Green Component" : 0.69410000000000005
       },
       "Dynamic Profile Parent Name" : "Default",
+      "Tags" : [
+        "Dynamic"
+      ],
       "Ansi 10 Color" : {
         "Red Component" : 0.5333,
         "Color Space" : "sRGB",

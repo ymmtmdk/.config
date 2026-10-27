@@ -15,6 +15,9 @@
         "Alpha Component" : 1,
         "Green Component" : 0.46274510025978088
       },
+      "Tags" : [
+        "Dynamic"
+      ],
       "Cursor Color (Light)" : {
         "Red Component" : 0.75294119119644165,
         "Color Space" : "sRGB",
@@ -93,6 +96,13 @@
         "Alpha Component" : 1,
         "Green Component" : 0.60392159223556519
       },
+      "Foreground Color (Dark)" : {
+        "Red Component" : 0.75294119119644165,
+        "Color Space" : "sRGB",
+        "Blue Component" : 0.96078431606292725,
+        "Alpha Component" : 1,
+        "Green Component" : 0.7921568751335144
+      },
       "Ansi 10 Color (Dark)" : {
         "Red Component" : 0.61960786581039429,
         "Color Space" : "sRGB",
@@ -106,13 +116,6 @@
         "Blue Component" : 0.14901961386203766,
         "Alpha Component" : 1,
         "Green Component" : 0.10588235408067703
-      },
-      "Foreground Color (Dark)" : {
-        "Red Component" : 0.75294119119644165,
-        "Color Space" : "sRGB",
-        "Blue Component" : 0.96078431606292725,
-        "Alpha Component" : 1,
-        "Green Component" : 0.7921568751335144
       },
       "Cursor Text Color (Dark)" : {
         "Red Component" : 0.08235294371843338,
